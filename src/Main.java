@@ -6,8 +6,8 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // Empleado Tiempo Completo
-        Empleado t1 = new EmpleadoTiempoCompleto("Ana", "Gómez", "E001", 1500.00);
+        // Empleado Tiempo Completo - datos quemados
+        Empleado t1 = new EmpleadoTiempoCompleto("Ana", "Gómez", "E003", 1500.00);
 
         // Empleado Por Horas
         System.out.println("Empleado por horas:");
@@ -22,14 +22,13 @@ public class Main {
         if (sc.hasNextDouble()) {
             horas = sc.nextDouble();
         } else {
-            horas = 120; // valor por defecto
-            sc.next(); // limpiar buffer
+            horas = 120; // valor por defecto en caso de no ingresar nada el usuario
+            sc.next();
         }
 
         // Pago por hora fijo
         double pagoPorHora = 8.50;
 
-        // Crear empleado por horas (ID generado automáticamente)
         Empleado h1 = new EmpleadoPorHoras(nombre, apellido, 0.0, horas, pagoPorHora);
 
         // Lista de empleados (polimorfismo)
