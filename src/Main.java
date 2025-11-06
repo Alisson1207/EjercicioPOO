@@ -11,20 +11,42 @@ public class Main {
 
         // Empleado Por Horas
         System.out.println("Empleado por horas:");
-        System.out.print("Ingrese nombre: ");
-        String nombre = sc.nextLine();
 
-        System.out.print("Ingrese apellido: ");
-        String apellido = sc.nextLine();
+        // Validaciones
+        String nombre;
+        do {
+            System.out.print("Ingrese nombre: ");
+            nombre = sc.nextLine().trim();
+            if (nombre.isEmpty()) {
+                System.out.println("⚠️ El nombre no puede estar vacío. Intente nuevamente.");
+            }
+        } while (nombre.isEmpty());
 
-        System.out.print("Ingrese horas trabajadas: ");
-        double horas;
-        if (sc.hasNextDouble()) {
-            horas = sc.nextDouble();
-        } else {
-            horas = 120; // valor por defecto en caso de no ingresar nada el usuario
-            sc.next();
-        }
+        String apellido;
+        do {
+            System.out.print("Ingrese apellido: ");
+            apellido = sc.nextLine().trim();
+            if (apellido.isEmpty()) {
+                System.out.println("⚠️ El apellido no puede estar vacío. Intente nuevamente.");
+            }
+        } while (apellido.isEmpty());
+
+        double horas = 0.0;
+        boolean horasValidas = false;
+        do {
+            System.out.print("Ingrese horas trabajadas: ");
+            if (sc.hasNextDouble()) {
+                horas = sc.nextDouble();
+                if (horas > 0) {
+                    horasValidas = true;
+                } else {
+                    System.out.println("⚠️ Las horas deben ser un número positivo.");
+                }
+            } else {
+                System.out.println("⚠️ Entrada inválida. Debe ingresar un número.");
+                sc.next();
+            }
+        } while (!horasValidas);
 
         // Pago por hora fijo
         double pagoPorHora = 8.50;
