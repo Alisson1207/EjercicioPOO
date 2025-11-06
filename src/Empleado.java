@@ -4,6 +4,7 @@ public class Empleado {
     private String id;
     private double salarioBase;
 
+    // Constructor
     public Empleado(String nombre, String apellido, String id, double salarioBase) {
         this.nombre = nombre;
         this.apellido = apellido;
@@ -11,6 +12,7 @@ public class Empleado {
         this.salarioBase = salarioBase;
     }
 
+    //Metodos
     public double calcularSalario() {
         return salarioBase;
     }
@@ -22,6 +24,7 @@ public class Empleado {
         System.out.printf("Salario calculado: %.2f\n", calcularSalario());
     }
 
+    // Getters y setters (encapsulamiento)
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
