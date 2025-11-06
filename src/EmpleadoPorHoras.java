@@ -33,6 +33,7 @@ public class EmpleadoPorHoras extends Empleado {
         System.out.printf("Salario calculado: %.2f\n", calcularSalario());
     }
 
+    //Getters y setters
     public double getHorasTrabajadas() { return horasTrabajadas; }
     public void setHorasTrabajadas(double horasTrabajadas) { this.horasTrabajadas = horasTrabajadas; }
 
